@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>an.storx | Admin</title>
+<style>
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:#080808;
+  color:white;
+  font-family:Arial,sans-serif;
+  padding:20px;
+}
+h1 span {color:#d6b46a}
+h2 {color:#d6b46a}
+.stats {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.card {
+  background:#1b1b1b;
+  padding:18px;
+  border:1px solid #393124;
+}
+.number {
+  color:#d6b46a;
+  font-size:28px;
+  font-weight:bold;
+}
+.order {
+  background:#191919;
+  padding:15px;
+  margin:12px 0;
+  border-left:3px solid #d6b46a;
+}
+button {
+  background:#d6b46a;
+  color:#080808;
+  border:0;
+  padding:10px;
+  font-weight:bold;
+  margin:5px 3px;
+}
+.danger {background:#a94444;color:white}
+small {color:#aaa}
+</style>
+</head>
+<body>
+
+<h1>an.<span>storx</span> ADMIN</h1>
+<p>Demo order management</p>
+
+<div class="stats">
+  <div class="card">
+    <p>Total Orders</p>
+    <div class="number" id="orders">0</div>
+  </div>
+  <div class="card">
+    <p>Demo Sales</p>
+    <div class="number" id="sales">₹0</div>
+  </div>
+</div>
+
+<h2>Recent Orders</h2>
+<div id="order-list"></div>
+
+<script>
+function loadOrders() {
+  const orders = JSON.parse(
+    localStorage.getItem("anStorxDemoOrders") || "[]"
+  );
+
+  document.getElementById("orders").innerText =
+    orders.length;
+
+  const sales = orders.reduce(
+    (sum, order) => sum + order.total, 0
+  );
+
+  document.getElementById("sales").innerText =
+    "₹" + sales;
+
+  const list = document.getElementById("order-list");
+
+  if (!orders.length) {
+    list.innerHTML = "<p>No demo orders yet.</p>";
+    return;
+  }
+
+  list.innerHTML = orders.map((order, index) => `
+    <div class="order">
+      <h3>${order.id}</h3>
+      <p>Total: ₹${order.total}</p>
+      <p>Status: ${order.status}</p>
+      <small>${order.items.length} cart entries</small>
+      <br>
+      <button onclick="updateStatus(${index})">
+        NEXT STATUS
+      </button>
+      <button class="danger"
+        onclick="deleteOrder(${index})">
+        DELETE
+      </button>
+    </div>
+  `).join("");
+}
+
+function updateStatus(index) {
+  const orders = JSON.parse(
+    localStorage.getItem("anStorxDemoOrders") || "[]"
+  );
+
+  const stages = ["Received", "Processing", "Completed"];
+  const current = stages.indexOf(orders[index].status);
+
+  orders[index].status =
+    stages[(current + 1) % stages.length];
+
+  localStorage.setItem(
+    "anStorxDemoOrders", JSON.stringify(orders)
+  );
+
+  loadOrders();
+}
+
+function deleteOrder(index) {
+  if (!confirm("Delete this demo order?")) return;
+
+  const orders = JSON.parse(
+    localStorage.getItem("anStorxDemoOrders") || "[]"
+  );
+
+  orders.splice(index, 1);
+
+  localStorage.setItem(
+    "anStorxDemoOrders", JSON.stringify(orders)
+  );
+
+  loadOrders();
+}
+
+loadOrders();
+</script>
+
+</body>
+</html>
