@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b18">
+
+  <title>Owner Login | an.storx Business Manager</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    :root {
+      --blue: #3985ff;
+      --purple: #9b5cff;
+      --text: #f4f6ff;
+      --muted: #929bb7;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 22px;
+      overflow-x: hidden;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 20%, #162c60 0, transparent 35%),
+        radial-gradient(circle at 85% 80%, #35165c 0, transparent 35%),
+        #080b18;
+    }
+
+    .background-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .17;
+      background-image:
+        linear-gradient(#5572aa 1px, transparent 1px),
+        linear-gradient(90deg, #5572aa 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
+    }
+
+    .orb {
+      position: fixed;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: .35;
+      pointer-events: none;
+      animation: float 8s ease-in-out infinite alternate;
+    }
+
+    .orb.one {
+      top: 5%;
+      left: -90px;
+      background: #246bff;
+    }
+
+    .orb.two {
+      bottom: 0;
+      right: -90px;
+      background: #9b36ff;
+      animation-delay: 2s;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0) scale(1); }
+      to { transform: translateY(35px) scale(1.15); }
+    }
+
+    .login-box {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 430px;
+      padding: 38px 28px 27px;
+      border: 1px solid rgba(128, 157, 255, .2);
+      border-radius: 24px;
+      background: rgba(15, 22, 43, .83);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow:
+        0 25px 80px rgba(0, 0, 0, .5),
+        0 0 35px rgba(57, 133, 255, .08);
+      animation: appear .8s ease both;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .top-line {
+      width: 65px;
+      height: 4px;
+      margin: 0 auto 25px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+      box-shadow: 0 0 18px rgba(80, 120, 255, .7);
+    }
+
+    .logo {
+      text-align: center;
+      font-size: 35px;
+      font-weight: 800;
+      letter-spacing: -2px;
+    }
+
+    .logo span {
+      background: linear-gradient(90deg, #58a3ff, #bb82ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      text-align: center;
+      color: #a9b8df;
+      font-size: 10px;
+      letter-spacing: 4px;
+      font-weight: bold;
+    }
+
+    .preview-badge {
+      display: table;
+      margin: 28px auto 24px;
+      padding: 8px 13px;
+      border: 1px solid rgba(75, 145, 255, .3);
+      border-radius: 30px;
+      background: rgba(57, 133, 255, .09);
+      color: #8dbaff;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+    }
+
+    .preview-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin-right: 7px;
+      border-radius: 50%;
+      background: #55a0ff;
+      box-shadow: 0 0 10px #55a0ff;
+    }
+
+    h2 {
+      font-size: 25px;
+      margin-bottom: 9px;
+      text-align: center;
+    }
+
+    .description {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    label {
+      display: block;
+      margin: 19px 0 9px;
+      color: #dce5ff;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px;
+      border-radius: 11px;
+      border: 1px solid #293653;
+      outline: none;
+      background: rgba(5, 10, 25, .65);
+      color: white;
+      font-size: 14px;
+      transition: .3s;
+    }
+
+    input::placeholder {
+      color: #687491;
+    }
+
+    input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(57, 133, 255, .12);
+    }
+
+    button {
+      width: 100%;
+      margin-top: 27px;
+      padding: 16px;
+      border: none;
+      border-radius: 11px;
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: .5px;
+      cursor: pointer;
+      background: linear-gradient(100deg, #2679f5, #8150eb);
+      box-shadow: 0 8px 25px rgba(67, 106, 255, .25);
+      transition: .3s;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(67, 106, 255, .4);
+    }
+
+    button:active {
+      transform: scale(.98);
+    }
+
+    .notice {
+      display: none;
+      margin-top: 20px;
+      padding: 14px;
+      border: 1px solid rgba(255, 190, 75, .25);
+      border-radius: 11px;
+      background: rgba(255, 175, 55, .08);
+      color: #ffd48a;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .notice.show {
+      display: block;
+      animation: appear .35s ease both;
+    }
+
+    .back {
+      display: block;
+      margin-top: 26px;
+      text-align: center;
+      color: #83b5ff;
+      text-decoration: none;
+      font-size: 13px;
+      transition: .3s;
+    }
+
+    .back:hover {
+      color: white;
+    }
+
+    .footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(140, 160, 210, .12);
+      color: #69748f;
+      font-size: 10px;
+      text-align: center;
+      letter-spacing: .5px;
+    }
+
+    @media (max-width: 420px) {
+      .login-box {
+        padding: 32px 21px 24px;
+      }
+
+      h2 {
+        font-size: 23px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="background-grid"></div>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+
+  <main class="login-box">
+
+    <div class="top-line"></div>
+
+    <div class="logo">an.<span>storx</span></div>
+
+    <p class="subtitle">BUSINESS MANAGER</p>
+
+    <div class="preview-badge">
+      <span class="preview-dot"></span>
+      DEMO PREVIEW MODE
+    </div>
+
+    <h2>Owner Login</h2>
+
+    <p class="description">
+      Welcome back. Your business control center starts here.
+    </p>
+
+    <form id="loginForm">
+
+      <label for="email">Owner Email</label>
+      <input
+        type="email"
+        id="email"
+        placeholder="Demo email only"
+        autocomplete="off"
+        required
+      >
+
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        placeholder="Demo password only"
+        autocomplete="off"
+        required
+      >
+
+      <button type="submit">
+        Continue to Dashboard →
+      </button>
+
+    </form>
+
+    <div class="notice" id="notice" role="status">
+      <strong>Demo mode only.</strong><br>
+      Owner authentication is not connected yet.
+      This form does not verify your identity or open the dashboard.
+      Do not enter a real password.
+    </div>
+
+    <a href="index.html" class="back">
+      ← Back to Store
+    </a>
+
+    <p class="footer">
+      © 2026 an.storx. All rights reserved.
+    </p>
+
+  </main>
+
+  <script>
+    document.getElementById("loginForm")
+      .addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        document.getElementById("notice")
+          .classList.add("show");
+      });
+  </script>
+
+</body>
+</html>

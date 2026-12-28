@@ -4,205 +4,573 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>an.storx | Collections</title>
+<meta name="theme-color" content="#080b18">
+<title>Shop | an.storx</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root {
+  --bg:#080b18;
+  --panel:#11172a;
+  --blue:#3986ff;
+  --purple:#934cff;
+  --text:#f4f6ff;
+  --muted:#909bb5;
+  --line:rgba(145,170,255,.16);
 }
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+html { scroll-behavior:smooth; }
 
 body {
-  background: #080808;
-  color: white;
-  font-family: Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
 }
 
-header {
-  text-align: center;
-  padding: 25px 15px;
-  border-bottom: 1px solid #29251b;
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background:
+    radial-gradient(ellipse at 10% 10%,rgba(40,105,255,.17),transparent 36%),
+    radial-gradient(ellipse at 90% 35%,rgba(130,55,255,.13),transparent 35%);
+}
+
+button,input { font:inherit; }
+button { cursor:pointer; }
+
+.navbar {
+  min-height:75px;
+  padding:15px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  border-bottom:1px solid var(--line);
+  background:rgba(8,11,24,.83);
+  backdrop-filter:blur(18px);
+  position:sticky;
+  top:0;
+  z-index:20;
 }
 
 .logo {
-  font-size: 30px;
-  font-weight: bold;
-  color: white;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:27px;
+  font-weight:700;
+  color:white;
+  text-decoration:none;
+  letter-spacing:-1.5px;
 }
 
-.logo span {
-  color: #d6b46a;
+.logo span { color:#6c9dff; }
+
+.nav-links {
+  display:flex;
+  gap:22px;
+  align-items:center;
 }
 
-header a {
-  display: inline-block;
-  margin-top: 18px;
-  color: #d6b46a;
-  text-decoration: none;
+.nav-links a {
+  color:var(--muted);
+  font-size:12px;
+  text-decoration:none;
+  transition:.25s;
 }
 
-.heading {
-  text-align: center;
-  padding: 45px 15px 25px;
+.nav-links a:hover { color:white; }
+
+.nav-login {
+  padding:10px 16px;
+  border:1px solid rgba(100,147,255,.45);
+  border-radius:9px;
+  color:white;
+  text-decoration:none;
+  font-size:11px;
+  background:rgba(55,112,255,.1);
 }
 
-.heading h1 {
-  font-size: 32px;
-  margin-bottom: 12px;
+.hero {
+  padding:75px 6% 55px;
+  position:relative;
+  overflow:hidden;
 }
 
-.heading p {
-  color: #aaa;
-  font-size: 17px;
+.hero::after {
+  content:"";
+  position:absolute;
+  width:300px;
+  height:300px;
+  right:8%;
+  top:10px;
+  border:1px solid rgba(84,136,255,.18);
+  border-radius:50%;
+  box-shadow:0 0 70px rgba(73,103,255,.1);
+  pointer-events:none;
 }
 
-.products {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  padding: 15px;
-  max-width: 850px;
-  margin: auto;
+.eyebrow {
+  color:#8cb2ff;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  font-size:10px;
+  margin-bottom:17px;
 }
 
-.card {
-  background: #181818;
-  padding-bottom: 15px;
-  overflow: hidden;
+.hero h1 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(42px,8vw,76px);
+  line-height:1.04;
+  max-width:720px;
+  letter-spacing:-3px;
+  animation:rise .8s ease both;
 }
 
-.card img {
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
-  display: block;
+.hero h1 span {
+  background:linear-gradient(90deg,#65a1ff,#b18aff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
 }
 
-.card h3 {
-  padding: 13px 10px 7px;
-  font-size: 16px;
+.hero p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+  max-width:460px;
+  margin-top:20px;
 }
 
-.price {
-  color: #d6b46a;
-  padding: 0 10px 12px;
-  font-size: 18px;
+@keyframes rise {
+  from { opacity:0; transform:translateY(22px); }
+  to { opacity:1; transform:translateY(0); }
 }
 
-button {
-  cursor: pointer;
-  border: none;
-  background: #d6b46a;
-  color: #080808;
-  padding: 11px 13px;
-  font-weight: bold;
+.shop-area { padding:12px 6% 70px; }
+
+.shop-tools {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
 }
 
-.card button {
-  margin-left: 10px;
+.filters {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
 }
 
-.cart {
-  max-width: 850px;
-  margin: 30px auto;
-  padding: 20px 15px;
-  background: #171717;
+.filter-btn {
+  padding:9px 15px;
+  border:1px solid var(--line);
+  background:#11172a;
+  color:#aeb8d0;
+  border-radius:30px;
+  font-size:11px;
+  transition:.25s;
 }
 
-.cart h2 {
-  color: #d6b46a;
-  margin-bottom: 15px;
+.filter-btn.active,
+.filter-btn:hover {
+  color:white;
+  border-color:#6b91ff;
+  background:linear-gradient(120deg,#245bcb,#663ac2);
+  box-shadow:0 5px 22px rgba(71,104,255,.18);
+}
+
+.search-box {
+  width:min(100%,245px);
+  padding:11px 14px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#101629;
+  color:white;
+  outline:none;
+  font-size:12px;
+}
+
+.search-box:focus { border-color:#598cff; }
+
+.section-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:24px 0 18px;
+  gap:12px;
+}
+
+.section-head h2 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:23px;
+}
+
+.section-head span {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.products-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:19px;
+}
+
+.product-card {
+  min-width:0;
+  overflow:hidden;
+  background:linear-gradient(145deg,rgba(22,31,54,.96),rgba(12,17,32,.96));
+  border:1px solid var(--line);
+  border-radius:14px;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+  animation:rise .5s ease both;
+}
+
+.product-card:hover {
+  transform:translateY(-6px);
+  border-color:rgba(103,151,255,.56);
+  box-shadow:0 17px 35px rgba(0,0,0,.3),0 0 22px rgba(61,110,255,.08);
+}
+
+.product-image {
+  height:220px;
+  overflow:hidden;
+  background:linear-gradient(140deg,#1e2d50,#15122b);
+  position:relative;
+}
+
+.product-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .5s;
+}
+
+.product-card:hover .product-image img {
+  transform:scale(1.07);
+}
+
+.product-tag {
+  position:absolute;
+  left:10px;
+  top:10px;
+  padding:6px 9px;
+  border-radius:5px;
+  background:rgba(9,14,29,.85);
+  border:1px solid rgba(139,164,255,.3);
+  color:#bdceff;
+  font-size:9px;
+  letter-spacing:1px;
+}
+
+.product-info { padding:14px; }
+
+.product-category {
+  color:#8daeff;
+  text-transform:uppercase;
+  letter-spacing:1.7px;
+  font-size:9px;
+  margin-bottom:7px;
+}
+
+.product-name {
+  font-size:14px;
+  line-height:1.4;
+  min-height:39px;
+  font-weight:600;
+}
+
+.product-bottom {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-top:15px;
+}
+
+.product-price {
+  font-size:15px;
+  font-weight:700;
+}
+
+.add-btn {
+  background:linear-gradient(110deg,#3479f4,#7548e9);
+  color:white;
+  border:none;
+  border-radius:8px;
+  padding:10px 12px;
+  font-size:10px;
+  font-weight:700;
+  transition:.25s;
+}
+
+.add-btn:hover {
+  box-shadow:0 0 20px rgba(74,111,255,.4);
+  transform:scale(1.04);
+}
+
+.empty {
+  grid-column:1/-1;
+  color:var(--muted);
+  text-align:center;
+  padding:45px 10px;
+}
+
+/* Cart */
+
+.cart-section {
+  margin:10px 6% 45px;
+  padding:25px;
+  background:linear-gradient(145deg,#141e37,#111426);
+  border:1px solid var(--line);
+  border-radius:16px;
+}
+
+.cart-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+
+.cart-heading h2 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:23px;
+}
+
+.cart-count {
+  background:#243f7c;
+  color:#dce7ff;
+  border-radius:30px;
+  padding:6px 11px;
+  font-size:11px;
 }
 
 .cart-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  border-bottom: 1px solid #333;
-  padding: 12px 0;
-  flex-wrap: wrap;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:14px 0;
+  border-bottom:1px solid var(--line);
 }
 
-.cart-row button {
-  padding: 7px 10px;
-}
+.cart-name { font-size:13px; font-weight:600; }
+.cart-sub { color:var(--muted); font-size:11px; margin-top:5px; }
 
 .quantity {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  white-space:nowrap;
 }
 
 .quantity button {
-  padding: 5px 10px;
+  width:27px;
+  height:27px;
+  color:white;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:#202c48;
 }
 
-.total {
-  font-size: 22px;
-  color: #d6b46a;
-  margin: 20px 0;
+.remove-btn {
+  color:#ff9baf!important;
+  border-color:rgba(255,125,155,.25)!important;
 }
 
-.modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.9);
-  overflow-y: auto;
-  padding: 25px 15px;
-  z-index: 10;
+.cart-total {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:21px 0;
+  font-weight:700;
 }
 
-.modal-content {
-  max-width: 420px;
-  margin: 25px auto;
-  background: #1b1b1b;
-  padding: 20px;
+.primary-btn {
+  padding:13px 18px;
+  color:white;
+  border:0;
+  border-radius:9px;
+  background:linear-gradient(110deg,#3479f4,#7548e9);
+  font-size:11px;
+  font-weight:700;
+  transition:.25s;
 }
 
-.modal-content img {
-  width: 100%;
-  height: 280px;
-  object-fit: cover;
+.primary-btn:hover {
+  transform:translateY(-2px);
+  box-shadow:0 8px 25px rgba(72,105,255,.3);
 }
 
-.modal-content h2 {
-  margin: 15px 0 10px;
+.primary-btn:disabled {
+  opacity:.4;
+  cursor:not-allowed;
 }
 
-.modal-content p {
-  color: #bbb;
-  line-height: 1.6;
-  margin-bottom: 12px;
+/* Checkout */
+
+.checkout {
+  display:none;
+  margin:35px 6% 65px;
+  padding:30px;
+  background:#11172a;
+  border:1px solid rgba(103,151,255,.3);
+  border-radius:16px;
+  scroll-margin-top:95px;
 }
 
-.modal-content select {
-  padding: 12px;
-  background: #292929;
-  color: white;
-  border: 1px solid #d6b46a;
-  margin: 10px 0;
-  width: 100%;
+.checkout.active { display:block; animation:rise .5s ease both; }
+
+.checkout h2 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:26px;
+  margin-bottom:9px;
 }
 
-.close {
-  float: right;
-  color: #d6b46a;
-  background: transparent;
-  font-size: 22px;
+.checkout-intro {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+  margin-bottom:25px;
 }
 
-footer {
-  text-align: center;
-  color: #888;
-  padding: 25px;
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
 }
 
-@media(max-width:350px) {
-  .products {
-    grid-template-columns: 1fr;
+.form-field.full { grid-column:1/-1; }
+
+.form-field label {
+  display:block;
+  margin-bottom:8px;
+  color:#bac8e6;
+  font-size:11px;
+}
+
+.form-field input,
+.form-field textarea {
+  width:100%;
+  padding:13px;
+  background:#090f20;
+  border:1px solid var(--line);
+  border-radius:8px;
+  color:white;
+  outline:none;
+  font:inherit;
+  font-size:12px;
+}
+
+.form-field textarea { min-height:85px; resize:vertical; }
+
+.form-field input:focus,
+.form-field textarea:focus { border-color:#608dff; }
+
+.payment-list {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:18px 0;
+}
+
+.payment-option {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  flex:1;
+  min-width:190px;
+  padding:13px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#0b1121;
+  font-size:12px;
+}
+
+.payment-option input { accent-color:#7a80ff; }
+
+.notice {
+  color:#b6c4e0;
+  font-size:10px;
+  line-height:1.8;
+  padding:13px;
+  background:#18223a;
+  border-radius:8px;
+  margin-bottom:18px;
+}
+
+.success-panel {
+  display:none;
+  margin-top:20px;
+  padding:22px;
+  background:rgba(53,160,116,.1);
+  border:1px solid rgba(81,214,160,.3);
+  border-radius:12px;
+}
+
+.success-panel h3 { color:#83e5b8; margin-bottom:9px; }
+.success-panel p { font-size:12px; line-height:1.8; color:#c0d6d0; }
+
+.footer {
+  padding:30px 6%;
+  text-align:center;
+  color:#77819b;
+  font-size:11px;
+  border-top:1px solid var(--line);
+}
+
+.footer strong { color:#8aaeff; }
+
+/* Responsive */
+
+@media(max-width:950px) {
+  .products-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .product-image { height:205px; }
+}
+
+@media(max-width:650px) {
+  .navbar { padding:14px 5%; }
+  .nav-links { display:none; }
+  .hero { padding:58px 5% 40px; }
+  .hero::after { right:-160px; }
+  .hero h1 { letter-spacing:-2px; }
+  .shop-area { padding:10px 5% 50px; }
+  .products-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
+  .product-image { height:175px; }
+  .product-info { padding:11px; }
+  .product-name { font-size:12px; min-height:36px; }
+  .product-price { font-size:13px; }
+  .add-btn { padding:9px 9px; font-size:9px; }
+  .cart-section,.checkout { margin-left:5%; margin-right:5%; padding:18px; }
+  .form-grid { grid-template-columns:1fr; }
+  .form-field.full { grid-column:auto; }
+  .cart-row { align-items:flex-start; }
+}
+
+@media(max-width:360px) {
+  .product-image { height:145px; }
+  .product-bottom { align-items:flex-start; flex-direction:column; }
+  .add-btn { width:100%; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
   }
 }
 </style>
@@ -210,286 +578,348 @@ footer {
 
 <body>
 
-<header>
-  <div class="logo">an.<span>storx</span></div>
-  <a href="index.html">← BACK TO HOME</a>
+<header class="navbar">
+  <a class="logo" href="index.html">an.<span>storx</span></a>
+
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="#collections">Collections</a>
+    <a href="#cart">My Cart</a>
+  </nav>
+
+  <a class="nav-login" href="customer-login.html">Customer Login ↗</a>
 </header>
 
-<section class="heading">
-  <h1>OUR COLLECTIONS</h1>
-  <p>Discover your signature style.</p>
+<section class="hero">
+  <p class="eyebrow">AN.STORX / FUTURE COLLECTION</p>
+  <h1>Upgrade your<br><span>everyday style.</span></h1>
+  <p>Discover modern essentials, streetwear and accessories. Express your identity with an.storx.</p>
 </section>
 
-<div class="products" id="products"></div>
+<main class="shop-area" id="collections">
 
-<section class="cart">
-  <h2>YOUR SHOPPING BAG</h2>
-  <div id="cart-items">Your cart is empty.</div>
-  <div class="total">
-    Total: ₹<span id="total">0</span>
+  <div class="shop-tools">
+    <div class="filters">
+      <button class="filter-btn active" data-category="All">All</button>
+      <button class="filter-btn" data-category="Clothing">Clothing</button>
+      <button class="filter-btn" data-category="Footwear">Footwear</button>
+      <button class="filter-btn" data-category="Accessories">Accessories</button>
+    </div>
+
+    <input class="search-box" id="searchBox" type="search" placeholder="Search collection...">
   </div>
-  
-<button onclick="openCheckout()">
-  PROCEED TO CHECKOUT
-</button>
 
-<div id="checkout" style="display:none; margin-top:25px;">
-  <h2>CHECKOUT</h2>
+  <div class="section-head">
+    <h2>Explore Collection</h2>
+    <span id="productCount">24 products</span>
+  </div>
 
-  <p>Review your order before continuing.</p>
+  <div class="products-grid" id="productsGrid"></div>
 
-  <div id="checkout-summary"></div>
+</main>
 
-  <h3 id="checkout-total"></h3>
+<section class="cart-section" id="cart">
+  <div class="cart-heading">
+    <h2>Your Shopping Bag</h2>
+    <span class="cart-count" id="cartCount">0 items</span>
+  </div>
 
-  
-<input type="text" id="customer-name"
-placeholder="Customer Name" required>
+  <div id="cartItems">
+    <p class="cart-sub">Your bag is currently empty.</p>
+  </div>
 
-<input type="tel" id="customer-phone"
-placeholder="Phone Number" required>
+  <div class="cart-total">
+    <span>Demo total</span>
+    <span id="cartTotal">₹0</span>
+  </div>
 
-<textarea id="customer-address"
-placeholder="Delivery Address" required></textarea>
-
-    Demo checkout only. No personal details or payments are collected.
-  </p>
-
-  <button onclick="placeDemoOrder()">
-    CONFIRM DEMO ORDER
+  <button class="primary-btn" id="checkoutBtn" type="button" disabled>
+    Login & Continue to Checkout →
   </button>
-</div>
-
 </section>
 
-<div class="modal" id="details">
-  <div class="modal-content">
-    <button class="close" onclick="closeDetails()">✕</button>
-    <img id="detail-image" src="" alt="Product">
-    <h2 id="detail-name"></h2>
-    <p id="detail-description"></p>
-    <h3 class="price" id="detail-price"></h3>
+<section class="checkout" id="checkout">
+  <h2>Complete your order</h2>
+  <p class="checkout-intro">Demo checkout. Sign-in is required before placing an order.</p>
 
-    <label for="size">Choose your size:</label>
-    <select id="size">
-      <option value="">Select size</option>
-      <option value="S">Small (S)</option>
-      <option value="M">Medium (M)</option>
-      <option value="L">Large (L)</option>
-      <option value="XL">Extra Large (XL)</option>
-    </select>
+  <form id="order-form" onsubmit="placeOrder(event)">
 
-    <button onclick="addSelectedProduct()">
-      ADD TO CART
-    </button>
+    <div class="form-grid">
+
+      <div class="form-field">
+        <label for="customer-name">Customer name</label>
+        <input id="customer-name" type="text" maxlength="60" required placeholder="Sample name">
+      </div>
+
+      <div class="form-field">
+        <label for="customer-phone">Phone number</label>
+        <input id="customer-phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10 digit sample number">
+      </div>
+
+      <div class="form-field full">
+        <label for="customer-address">Delivery address</label>
+        <textarea id="customer-address" maxlength="300" required placeholder="Demo address only"></textarea>
+      </div>
+
+    </div>
+
+    <div class="payment-list">
+      <label class="payment-option">
+        <input type="radio" name="payment" value="COD" checked>
+        <span>Cash on Delivery (demo)</span>
+      </label>
+
+      <label class="payment-option">
+        <input type="radio" name="payment" value="Online demo">
+        <span>Online payment (demo only)</span>
+      </label>
+    </div>
+
+    <p class="notice">
+      DEMO STORE ONLY: Use sample details, not real personal or payment information.
+      Orders are saved only in this browser on this device. No payment or delivery is arranged.
+    </p>
+
+    <button class="primary-btn" type="submit">Place demo order</button>
+  </form>
+
+  <div class="success-panel" id="order-success" role="status" aria-live="polite">
+    <h3>Demo order created!</h3>
+    <p id="success-message"></p>
+    <p>It is stored only in this browser's demo order list.</p>
+    <a class="nav-login" href="admin.html">View demo admin</a>
   </div>
-</div>
+</section>
 
-<footer>
-  © 2026 an.storx | FASHION • STYLE • CULTURE
+<footer class="footer">
+  <strong>an.storx</strong> — Style is your identity.
+  <br><br>Demo catalogue · Sample prices · No real orders
 </footer>
 
 <script>
-const products = [
-  {
-    id: 1,
-    name: "Premium T-Shirt",
-    price: 799,
-    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600",
-    description: "A versatile everyday T-shirt with a clean, timeless style."
-  },
-  {
-    id: 2,
-    name: "Luxury Hoodie",
-    price: 1499,
-    image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600",
-    description: "A relaxed hoodie for a modern streetwear look."
-  },
-  {
-    id: 3,
-    name: "Classic Shirt",
-    price: 999,
-    image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=600",
-    description: "A classic shirt for smart casual outfits."
-  },
-  {
-    id: 4,
-    name: "Streetwear Jacket",
-    price: 1999,
-    image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600",
-    description: "A statement jacket with a contemporary design."
-  },
-  {
-    id: 5,
-    name: "Casual Outfit",
-    price: 1299,
-    image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600",
-    description: "A casual fashion-inspired look for everyday wear."
-  },
-  {
-    id: 6,
-    name: "Premium Streetwear",
-    price: 1799,
-    image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600",
-    description: "A modern streetwear-inspired fashion piece."
-  }
+const PRODUCTS = [
+  {id:1,name:"Oversized Essential Tee",category:"Clothing",price:1299,tag:"ESSENTIAL",image:"photo-1521572163474-6864f9cf17ab"},
+  {id:2,name:"Midnight Graphic Tee",category:"Clothing",price:1499,tag:"STREET",image:"photo-1503342217505-b0a15ec3261c"},
+  {id:3,name:"Urban Relaxed Hoodie",category:"Clothing",price:2499,tag:"POPULAR",image:"photo-1556821840-3a63f95609a7"},
+  {id:4,name:"Essential Zip Hoodie",category:"Clothing",price:2799,tag:"NEW",image:"photo-1578681994506-b8f463449011"},
+  {id:5,name:"Structured Denim Jacket",category:"Clothing",price:3299,tag:"DENIM",image:"photo-1551028719-00167b16eac5"},
+  {id:6,name:"Minimal Bomber Jacket",category:"Clothing",price:3599,tag:"LIMITED",image:"photo-1591047139829-d91aecb6caea"},
+  {id:7,name:"Relaxed Cargo Pants",category:"Clothing",price:2299,tag:"UTILITY",image:"photo-1515886657613-9f3515b0c78f"},
+  {id:8,name:"Tailored Street Trousers",category:"Clothing",price:2199,tag:"MODERN",image:"photo-1473966968600-fa801b869a1a"},
+  {id:9,name:"Classic Denim Jeans",category:"Clothing",price:2499,tag:"DENIM",image:"photo-1542272604-787c3835535d"},
+  {id:10,name:"Utility Shorts",category:"Clothing",price:1599,tag:"CASUAL",image:"photo-1591195853828-11db59a44f6b"},
+  {id:11,name:"Premium Polo Shirt",category:"Clothing",price:1799,tag:"CLASSIC",image:"photo-1625910513413-5fc45e9b6e43"},
+  {id:12,name:"Everyday Overshirt",category:"Clothing",price:1999,tag:"EVERYDAY",image:"photo-1598033129183-c4f50c736f10"},
+
+  {id:13,name:"Motion Sneakers",category:"Footwear",price:3499,tag:"SPORT",image:"photo-1542291026-7eec264c27ff"},
+  {id:14,name:"Court Low Sneakers",category:"Footwear",price:2999,tag:"CLASSIC",image:"photo-1525966222134-fcfa99b8ae77"},
+  {id:15,name:"Runner X Sneakers",category:"Footwear",price:3899,tag:"RUNNER",image:"photo-1495555961986-6d4c1ecb7be3"},
+  {id:16,name:"Urban High Tops",category:"Footwear",price:3699,tag:"STREET",image:"photo-1552346154-21d32810aba3"},
+  {id:17,name:"Minimal Slides",category:"Footwear",price:1299,tag:"COMFORT",image:"photo-1543163521-1bf539c55dd2"},
+
+  {id:18,name:"City Backpack",category:"Accessories",price:2199,tag:"DAILY",image:"photo-1553062407-98eeb64c6a62"},
+  {id:19,name:"Crossbody Sling Bag",category:"Accessories",price:1599,tag:"COMPACT",image:"photo-1584917865442-de89df76afd3"},
+  {id:20,name:"Everyday Tote",category:"Accessories",price:1199,tag:"MINIMAL",image:"photo-1590874103328-eac38a683ce7"},
+  {id:21,name:"Signature Cap",category:"Accessories",price:899,tag:"SIGNATURE",image:"photo-1588850561407-ed78c282e89b"},
+  {id:22,name:"Steel Analog Watch",category:"Accessories",price:2899,tag:"TIMELESS",image:"photo-1523275335684-37898b6baf30"},
+  {id:23,name:"Urban Sunglasses",category:"Accessories",price:1399,tag:"VISION",image:"photo-1511499767150-a48a237f0083"},
+  {id:24,name:"Everyday Belt",category:"Accessories",price:999,tag:"ESSENTIAL",image:"photo-1624222247344-550fb8b0a107"}
 ];
 
-let cart = [];
-let selectedProduct = null;
+const STORAGE_CART = "anStorxDemoCart";
+const STORAGE_ORDERS = "anStorxDemoOrders";
 
-function showProducts() {
-  document.getElementById("products").innerHTML =
-    products.map(p => `
-      <div class="card">
-        <img src="${p.image}" alt="${p.name}"
-          onerror="this.style.display='none'">
-        <h3>${p.name}</h3>
-        <div class="price">₹${p.price}</div>
-        <button onclick="openDetails(${p.id})">
-          VIEW DETAILS
-        </button>
-      </div>
-    `).join("");
+let cart = readStore(STORAGE_CART, []);
+let activeCategory = "All";
+
+function readStore(key, fallback) {
+  try {
+    const data = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(data) ? data : fallback;
+  } catch(error) {
+    return fallback;
+  }
 }
 
-function openDetails(id) {
-  selectedProduct = products.find(p => p.id === id);
-
-  document.getElementById("detail-image").src =
-    selectedProduct.image;
-
-  document.getElementById("detail-name").innerText =
-    selectedProduct.name;
-
-  document.getElementById("detail-description").innerText =
-    selectedProduct.description;
-
-  document.getElementById("detail-price").innerText =
-    "₹" + selectedProduct.price;
-
-  document.getElementById("size").value = "";
-  document.getElementById("details").style.display = "block";
+function money(value) {
+  return "₹" + Number(value).toLocaleString("en-IN");
 }
 
-function closeDetails() {
-  document.getElementById("details").style.display = "none";
+function saveCart() {
+  localStorage.setItem(STORAGE_CART, JSON.stringify(cart));
 }
 
-function addSelectedProduct() {
-  const size = document.getElementById("size").value;
+function renderProducts() {
+  const query = document.getElementById("searchBox").value.trim().toLowerCase();
 
-  if (!size) {
-    alert("Please select your size first!");
+  const filtered = PRODUCTS.filter(product => {
+    const categoryMatch = activeCategory === "All" || product.category === activeCategory;
+    const searchMatch = product.name.toLowerCase().includes(query);
+    return categoryMatch && searchMatch;
+  });
+
+  document.getElementById("productCount").textContent =
+    filtered.length + " products";
+
+  const grid = document.getElementById("productsGrid");
+
+  if (!filtered.length) {
+    grid.innerHTML = '<p class="empty">No matching products found.</p>';
     return;
   }
 
-  const existing = cart.find(item =>
-    item.id === selectedProduct.id && item.size === size
-  );
+  grid.innerHTML = filtered.map(product => `
+    <article class="product-card">
+      <div class="product-image">
+        <img
+          src="https://images.unsplash.com/${product.image}?auto=format&fit=crop&w=700&q=80"
+          alt="${product.name}"
+          loading="lazy"
+          onerror="this.style.display='none'"
+        >
+        <span class="product-tag">${product.tag}</span>
+      </div>
+      <div class="product-info">
+        <p class="product-category">${product.category}</p>
+        <h3 class="product-name">${product.name}</h3>
+        <div class="product-bottom">
+          <span class="product-price">${money(product.price)}</span>
+          <button class="add-btn" type="button" onclick="addToCart(${product.id})">
+            + Add
+          </button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+function addToCart(id) {
+  const product = PRODUCTS.find(item => item.id === id);
+  if (!product) return;
+
+  const existing = cart.find(item => item.id === id);
 
   if (existing) {
-    existing.quantity++;
+    existing.qty += 1;
   } else {
-    cart.push({
-      id: selectedProduct.id,
-      name: selectedProduct.name,
-      price: selectedProduct.price,
-      size: size,
-      quantity: 1
-    });
+    cart.push({...product, qty:1});
   }
 
-  closeDetails();
-  showCart();
-  alert("Product added to your cart!");
+  saveCart();
+  renderCart();
 }
 
-function changeQuantity(index, amount) {
-  cart[index].quantity += amount;
+function changeQuantity(id, amount) {
+  const item = cart.find(product => product.id === id);
+  if (!item) return;
 
-  if (cart[index].quantity <= 0) {
-    cart.splice(index, 1);
+  item.qty += amount;
+
+  if (item.qty <= 0) {
+    cart = cart.filter(product => product.id !== id);
+  
+    cart = cart.filter(product => product.id !== id);
   }
 
-  showCart();
+  saveCart();
+  renderCart();
 }
 
-function removeItem(index) {
-  cart.splice(index, 1);
-  showCart();
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
+  saveCart();
+  renderCart();
 }
 
-function showCart() {
-  const container = document.getElementById("cart-items");
+function renderCart() {
+  const container = document.getElementById("cartItems");
+  const count = cart.reduce((sum, item) => sum + item.qty, 0);
+  const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
-  if (cart.length === 0) {
-    container.innerHTML = "Your cart is empty.";
+  document.getElementById("cartCount").textContent = count + " items";
+  document.getElementById("cartTotal").textContent = money(total);
+
+  if (!cart.length) {
+    container.innerHTML = '<p class="cart-sub">Your bag is currently empty.</p>';
   } else {
-    container.innerHTML = cart.map((item, index) => `
+    container.innerHTML = cart.map(item => `
       <div class="cart-row">
         <div>
-          <strong>${item.name}</strong><br>
-          Size: ${item.size}<br>
-          ₹${item.price}
+          <div class="cart-name">${item.name}</div>
+          <div class="cart-sub">${money(item.price)} each</div>
         </div>
-
         <div class="quantity">
-          <button onclick="changeQuantity(${index},-1)">−</button>
-          ${item.quantity}
-          <button onclick="changeQuantity(${index},1)">+</button>
+          <button type="button" onclick="changeQuantity(${item.id},-1)">−</button>
+          <span>${item.qty}</span>
+          <button type="button" onclick="changeQuantity(${item.id},1)">+</button>
+          <button class="remove-btn" type="button" onclick="removeFromCart(${item.id})">×</button>
         </div>
-
-        <button onclick="removeItem(${index})">
-          REMOVE
-        </button>
       </div>
     `).join("");
   }
 
-  const total = cart.reduce(
-    (sum, item) => sum + item.price * item.quantity, 0
-  );
-
-  document.getElementById("total").innerText = total;
+  document.getElementById("checkoutBtn").disabled = !cart.length;
 }
 
 function openCheckout() {
-  if (cart.length === 0) {
-    alert("Your cart is empty!");
+  if (!cart.length) return;
+
+  if (localStorage.getItem("anStorxCustomerLoggedIn") !== "true") {
+    window.location.href = "customer-login.html?next=checkout";
     return;
   }
 
-  const summary = document.getElementById("checkout-summary");
+  document.getElementById("checkout").classList.add("active");
+  document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
+}
 
-  summary.innerHTML = cart.map(item => `
-    <p style="margin:10px 0;">
-      ${item.name} | Size: ${item.size}
-      | Qty: ${item.quantity}
-    </p>
-  `).join("");
+function placeOrder(event) {
+  event.preventDefault();
 
-  document.getElementById("checkout-total").innerText =
-    "Total: ₹" + cart.reduce(
-      (sum, item) => sum + item.price * item.quantity, 0
-    );
+  if (localStorage.getItem("anStorxCustomerLoggedIn") !== "true") {
+    window.location.href = "customer-login.html?next=checkout";
+    return;
+  }
 
-  document.getElementById("checkout").style.display = "block";
+  if (!cart.length) return;
 
-  document.getElementById("checkout").scrollIntoView({
-    behavior: "smooth"
+  const order = {
+    id: "DEMO-" + Date.now(),
+    items: cart,
+    total: cart.reduce((sum, item) => sum + item.price * item.qty, 0),
+    name: document.getElementById("customer-name").value,
+    phone: document.getElementById("customer-phone").value,
+    address: document.getElementById("customer-address").value,
+    payment: document.querySelector('input[name="payment"]:checked').value,
+    date: new Date().toLocaleString()
+  };
+
+  const orders = readStore(STORAGE_ORDERS, []);
+  orders.push(order);
+  localStorage.setItem(STORAGE_ORDERS, JSON.stringify(orders));
+
+  cart = [];
+  saveCart();
+  renderCart();
+
+  document.getElementById("order-form").style.display = "none";
+  document.getElementById("success-message").textContent =
+    "Demo order ID: " + order.id;
+
+  document.getElementById("order-success").style.display = "block";
+}
+
+document.querySelectorAll(".filter-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+    button.classList.add("active");
+    activeCategory = button.dataset.category;
+    renderProducts();
   });
-}
+});
 
+document.getElementById("searchBox").addEventListener("input", renderProducts);
+document.getElementById("checkoutBtn").addEventListener("click", openCheckout);
 
-function placeDemoOrder() {
-  
-  
-}
-
-showProducts();
-showCart();
-</script>
-
-</body>
-</html>
+renderProducts();
+renderCart();
