@@ -923,3 +923,112 @@ document.getElementById("checkoutBtn").addEventListener("click", openCheckout);
 
 renderProducts();
 renderCart();
+  }
+
+  saveCart();
+  renderCart();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
+  saveCart();
+  renderCart();
+}
+
+function renderCart() {
+  const container = document.getElementById("cartItems");
+  const count = cart.reduce((sum, item) => sum + item.qty, 0);
+  const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+  document.getElementById("cartCount").textContent = count + " items";
+  document.getElementById("cartTotal").textContent = money(total);
+
+  if (!cart.length) {
+    container.innerHTML = '<p class="cart-sub">Your bag is currently empty.</p>';
+  } else {
+    container.innerHTML = cart.map(item => `
+      <div class="cart-row">
+        <div>
+          <div class="cart-name">${item.name}</div>
+          <div class="cart-sub">${money(item.price)} each</div>
+        </div>
+        <div class="quantity">
+          <button type="button" onclick="changeQuantity(${item.id},-1)">−</button>
+          <span>${item.qty}</span>
+          <button type="button" onclick="changeQuantity(${item.id},1)">+</button>
+          <button class="remove-btn" type="button" onclick="removeFromCart(${item.id})">×</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  document.getElementById("checkoutBtn").disabled = !cart.length;
+}
+
+function openCheckout() {
+  if (!cart.length) return;
+
+  if (localStorage.getItem("anStorxCustomerLoggedIn") !== "true") {
+    window.location.href = "customer-login.html?next=checkout";
+    return;
+  }
+
+  document.getElementById("checkout").classList.add("active");
+  document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
+}
+
+function placeOrder(event) {
+  event.preventDefault();
+
+  if (localStorage.getItem("anStorxCustomerLoggedIn") !== "true") {
+    window.location.href = "customer-login.html?next=checkout";
+    return;
+  }
+
+  if (!cart.length) return;
+
+  const order = {
+    id: "DEMO-" + Date.now(),
+    items: cart,
+    total: cart.reduce((sum, item) => sum + item.price * item.qty, 0),
+    name: document.getElementById("customer-name").value,
+    phone: document.getElementById("customer-phone").value,
+    address: document.getElementById("customer-address").value,
+    payment: document.querySelector('input[name="payment"]:checked').value,
+    date: new Date().toLocaleString(),
+    status: "Received"
+  };
+
+  const orders = readStore(STORAGE_ORDERS, []);
+  orders.push(order);
+  localStorage.setItem(STORAGE_ORDERS, JSON.stringify(orders));
+
+  cart = [];
+  saveCart();
+  renderCart();
+
+  document.getElementById("order-form").style.display = "none";
+  document.getElementById("success-message").textContent =
+    "Order ID: " + order.id;
+
+  document.getElementById("order-success").style.display = "block";
+}
+
+document.querySelectorAll(".filter-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach(btn =>
+      btn.classList.remove("active")
+    );
+
+    button.classList.add("active");
+    activeCategory = button.dataset.category;
+    renderProducts();
+  });
+});
+
+document.getElementById("searchBox").addEventListener("input", renderProducts);
+document.getElementById("checkoutBtn").addEventListener("click", openCheckout);
+
+renderProducts();
+renderCart();
+  
