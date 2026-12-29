@@ -2,155 +2,289 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080b18">
-  <meta name="description" content="Discover modern essentials and streetwear at an.storx.">
-  <title>an.storx | Future of Fashion</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#073B3A">
+<title>AN.STORX | Timeless Luxury</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/css/index.css">
 </head>
+
 <body>
 
+<div class="ambient"></div>
+<div class="grain"></div>
+
+<div class="announcement">
+  COMPLIMENTARY STYLE · TIMELESS ESSENTIALS · AN.STORX
+</div>
+
 <header class="navbar">
-  <a class="logo" href="index.html">an.<span>storx</span></a>
 
-  <nav class="nav-links" aria-label="Main navigation">
-    <a href="index.html">Home</a>
-    <a href="#collections">Collections</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-    <a href="customer-login.html">Customer Login</a>
-  </nav>
+ <a href="index.html" class="brand">AN<span>.</span>STORX</a>
 
-  <a class="nav-cta" href="products.html">Shop Now ↗</a>
+ <nav class="nav-links" id="navLinks">
+  <a href="index.html">HOME</a>
+  <a href="#featured">FEATURED</a>
+  <a href="products.html">OUR COLLECTION</a>
+  <a href="#about">OUR STORY</a>
+ </nav>
+
+ <div class="nav-right">
+  <a href="customer-login.html">ACCOUNT</a>
+  <a href="products.html">SHOP ↗</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+ </div>
+
 </header>
+
+<!-- HERO -->
 
 <main>
 
-  <section class="hero" id="home">
-    <div class="container">
-      <div class="hero-inner">
-        <p class="eyebrow">AN.STORX / THE FUTURE COLLECTION</p>
+<section class="hero">
 
-        <h1>
-          STYLE IS<br>
-          <span class="gold">YOUR IDENTITY.</span>
-        </h1>
+ <div class="hero-top">
+  <p class="eyebrow">THE ART OF EVERYDAY LUXURY</p>
 
-        <p class="hero-copy">
-          Fashion without limits. Discover modern essentials,
-          expressive streetwear and a new way to define your identity.
-        </p>
+  <h1>
+   BEYOND<br>
+   <span>THE ORDINARY.</span>
+  </h1>
 
-        <div class="hero-actions">
-          <a class="btn" href="products.html">Explore Collection ↗</a>
-          <a class="text-link" href="#about">Discover an.storx ↓</a>
-        </div>
-      </div>
+  <p class="hero-description">
+   Discover timeless essentials designed with
+   character, confidence and understated elegance.
+  </p>
+ </div>
 
-      <div class="hero-meta">
-        <span>EST. 2026</span>
-        <span>FASHION • STYLE • CULTURE</span>
-        <span>DESIGNED FOR EXPRESSION</span>
-      </div>
+ <div class="hero-gallery">
+
+  <div class="gallery-side">
+   <img
+    src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=700&q=85"
+    alt="Modern classic fashion"
+   >
+   <span class="side-label">01 · THE CLASSICS</span>
+  </div>
+
+  <div class="gallery-center">
+   <img
+    src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=1200&q=90"
+    alt="AN.STORX fashion campaign"
+   >
+
+   <div class="center-overlay">
+    <span class="small">AN.STORX SIGNATURE</span>
+    <h2>EFFORTLESS<br>ELEGANCE.</h2>
+   </div>
+  </div>
+
+  <div class="gallery-side">
+   <img
+    src="https://images.unsplash.com/photo-1618354691229-88d47f285158?w=700&q=85"
+    alt="Contemporary heritage fashion"
+   >
+   <span class="side-label">02 · THE DETAILS</span>
+  </div>
+
+ </div>
+
+ <div class="hero-actions">
+  <a class="btn" href="products.html">EXPLORE COLLECTION ↗</a>
+  <a class="btn btn-outline" href="#featured">DISCOVER MORE</a>
+ </div>
+
+</section>
+
+<!-- MARQUEE -->
+
+<div class="marquee">
+ <div class="marquee-track">
+  <span>AN.STORX</span><span>✦</span>
+  <span>TIMELESS STYLE</span><span>✦</span>
+  <span>MODERN HERITAGE</span><span>✦</span>
+  <span>QUIET CONFIDENCE</span><span>✦</span>
+  <span>AN.STORX</span><span>✦</span>
+  <span>TIMELESS STYLE</span><span>✦</span>
+  <span>MODERN HERITAGE</span><span>✦</span>
+  <span>QUIET CONFIDENCE</span><span>✦</span>
+ </div>
+</div>
+
+<!-- FEATURED -->
+
+<section class="section" id="featured">
+
+ <div class="section-heading reveal">
+  <p class="eyebrow">CURATED FOR YOU</p>
+  <h2>THE <span style="color:var(--gold-light)">FEATURED FOUR.</span></h2>
+  <p>A closer look at pieces that define our signature style.</p>
+ </div>
+
+ <div class="product-grid">
+
+  <article class="product-card reveal">
+   <div class="product-image">
+    <img src="images/striped-1.jpg" alt="Striped Shirt">
+   </div>
+   <div class="product-info">
+    <span class="product-category">SHIRTS</span>
+    <h3 class="product-name">Striped Shirt</h3>
+    <div class="product-bottom">
+     <span class="product-price">₹1,299</span>
+     <a class="product-link" href="products.html">DISCOVER ↗</a>
     </div>
-  </section>
+   </div>
+  </article>
 
-  <section class="section section-dark" id="collections">
-    <div class="container">
-
-      <div class="section-head">
-        <p class="eyebrow">Curated for your identity</p>
-        <h2>EXPLORE <span class="gold">COLLECTIONS.</span></h2>
-        <p>Three directions. One unique identity.</p>
-      </div>
-
-      <div class="collection-grid">
-
-        <article class="collection-card">
-          <img
-            src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=900"
-            alt="Essential fashion T-shirt"
-            loading="lazy">
-          <div class="collection-info">
-            <p class="eyebrow">01 / EVERYDAY</p>
-            <h3>ESSENTIAL WEAR</h3>
-            <p>Everyday style, elevated.</p>
-            <a class="text-link" href="products.html">EXPLORE COLLECTION →</a>
-          </div>
-        </article>
-
-        <article class="collection-card">
-          <img
-            src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=900"
-            alt="Streetwear hoodie"
-            loading="lazy">
-          <div class="collection-info">
-            <p class="eyebrow">02 / STREET</p>
-            <h3>STREET COLLECTION</h3>
-            <p>Make your own statement.</p>
-            <a class="text-link" href="products.html">EXPLORE COLLECTION →</a>
-          </div>
-        </article>
-
-        <article class="collection-card">
-          <img
-            src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=900"
-            alt="Modern classic shirt"
-            loading="lazy">
-          <div class="collection-info">
-            <p class="eyebrow">03 / CLASSIC</p>
-            <h3>SMART CLASSICS</h3>
-            <p>Clean looks for every occasion.</p>
-            <a class="text-link" href="products.html">EXPLORE COLLECTION →</a>
-          </div>
-        </article>
-
-      </div>
+  <article class="product-card reveal">
+   <div class="product-image">
+    <img src="images/white-shirt-1.jpg" alt="White Band-Collar Shirt">
+   </div>
+   <div class="product-info">
+    <span class="product-category">SHIRTS</span>
+    <h3 class="product-name">White Band-Collar Shirt</h3>
+    <div class="product-bottom">
+     <span class="product-price">₹1,449</span>
+     <a class="product-link" href="products.html">DISCOVER ↗</a>
     </div>
-  </section>
+   </div>
+  </article>
 
-  <section class="about" id="about">
-    <p class="eyebrow">MORE THAN FASHION / AN.STORX</p>
+  <article class="product-card reveal">
+   <div class="product-image">
+    <img src="images/jeans-1.jpg" alt="White Jeans">
+   </div>
+   <div class="product-info">
+    <span class="product-category">DENIM</span>
+    <h3 class="product-name">White Jeans</h3>
+    <div class="product-bottom">
+     <span class="product-price">₹999</span>
+     <a class="product-link" href="products.html">DISCOVER ↗</a>
+    </div>
+   </div>
+  </article>
 
-    <h2>
-      BE DIFFERENT.<br>
-      BE <span class="gold">UNFORGETTABLE.</span>
-    </h2>
+  <article class="product-card reveal">
+   <div class="product-image">
+    <img src="images/coat-1.jpg" alt="Black Long Coat">
+   </div>
+   <div class="product-info">
+    <span class="product-category">OUTERWEAR</span>
+    <h3 class="product-name">Black Long Coat</h3>
+    <div class="product-bottom">
+     <span class="product-price">₹1,999</span>
+     <a class="product-link" href="products.html">DISCOVER ↗</a>
+    </div>
+   </div>
+  </article>
 
-    <p>
-      We believe fashion is more than clothing.
-      It is a way to express who you are.
-      Explore versatile pieces and create a style
-      that feels like your own.
-    </p>
+ </div>
 
-    <a class="btn" href="products.html">Find Your Style ↗</a>
-  </section>
+ <div class="collection-button reveal">
+  <a class="btn" href="products.html">VIEW ALL PRODUCTS →</a>
+ </div>
 
-  <section class="contact" id="contact">
-    <p class="eyebrow">LET'S CONNECT / AN.STORX</p>
+</section>
 
-    <h2>
-      YOUR STYLE.<br>
-      <span class="gold">YOUR STORY.</span>
-    </h2>
+<!-- CAMPAIGN -->
 
-    <p>Have a question about our collection? Get in touch.</p>
+<section class="campaign reveal">
+ <div class="campaign-content">
+  <p class="eyebrow">A DIFFERENT KIND OF STATEMENT</p>
+  <h2>LESS, BUT<br><span>BETTER.</span></h2>
+  <p>
+   A wardrobe built around thoughtful details,
+   timeless silhouettes and effortless versatility.
+  </p>
+  <a class="btn" href="products.html">DISCOVER THE COLLECTION ↗</a>
+ </div>
+</section>
 
-    <a class="btn"
-       href="mailto:hello@anstorx.example?subject=Hello%20an.storx">
-      Contact Us ↗
-    </a>
-  </section>
+<!-- BRAND VALUES -->
+
+<section class="section" id="about">
+
+ <div class="section-heading reveal">
+  <p class="eyebrow">THE AN.STORX PHILOSOPHY</p>
+  <h2>STYLE THAT <span style="color:var(--gold-light)">STAYS.</span></h2>
+  <p>More than fashion. An expression of individuality.</p>
+ </div>
+
+ <div class="values">
+
+  <div class="value-card reveal">
+   <div class="value-icon">✦</div>
+   <h3>Timeless Design</h3>
+   <p>Classic silhouettes and considered details that never feel ordinary.</p>
+  </div>
+
+  <div class="value-card reveal">
+   <div class="value-icon">◇</div>
+   <h3>Quiet Luxury</h3>
+   <p>Understated elegance with a distinctive signature character.</p>
+  </div>
+
+  <div class="value-card reveal">
+   <div class="value-icon">✧</div>
+   <h3>Modern Heritage</h3>
+   <p>Traditional inspiration with a contemporary point of view.</p>
+  </div>
+
+ </div>
+
+</section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
-  <a class="footer-logo" href="index.html">an.<span>storx</span></a>
-  <p>FASHION IS AN ATTITUDE.</p>
-  <p>© 2026 an.storx. All rights reserved.</p>
+
+ <div class="footer-top">
+
+  <div class="footer-brand">
+   <a href="index.html" class="brand">AN<span>.</span>STORX</a>
+   <p>
+    A modern expression of timeless fashion.
+    Discover your signature style with AN.STORX.
+   </p>
+  </div>
+
+  <div class="footer-links">
+   <h4>EXPLORE</h4>
+   <a href="index.html">Home</a>
+   <a href="products.html">Our Collection</a>
+   <a href="#featured">Featured</a>
+  </div>
+
+  <div class="footer-links">
+   <h4>ACCOUNT</h4>
+   <a href="customer-login.html">Customer Login</a>
+   <a href="owner-login.html">Owner Login</a>
+  </div>
+
+  <div class="footer-links">
+   <h4>AN.STORX</h4>
+   <a href="#about">Our Story</a>
+   <a href="products.html">Discover More</a>
+  </div>
+
+ </div>
+
+ <div class="footer-bottom">
+  <span>© 2026 AN.STORX. ALL RIGHTS RESERVED.</span>
+  <span>TIMELESS BY DESIGN. DISTINCT BY NATURE.</span>
+ </div>
+
 </footer>
+
+<script src="assets/js/index.js"></script>
 
 </body>
 </html>
