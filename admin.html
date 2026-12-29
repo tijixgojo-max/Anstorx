@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#073B3A">
+<title>Owner Dashboard | AN.STORX</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+
+<body>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+ <div class="brand">AN<span>.</span>STORX</div>
+ <div class="brand-sub">OWNER CONTROL PANEL</div>
+
+ <div class="nav-label">MAIN MENU</div>
+
+ <button class="nav-btn active" onclick="showPage('overview',this)">
+  <span class="nav-icon">◈</span> Overview
+ </button>
+
+ <button class="nav-btn" onclick="showPage('orders',this)">
+  <span class="nav-icon">▤</span> Orders
+ </button>
+
+ <button class="nav-btn" onclick="showPage('customers',this)">
+  <span class="nav-icon">♙</span> Customers
+ </button>
+
+ <button class="nav-btn" onclick="showPage('expenses',this)">
+  <span class="nav-icon">₹</span> Expenses
+ </button>
+
+ <button class="nav-btn" onclick="showPage('analytics',this)">
+  <span class="nav-icon">▥</span> Analytics
+ </button>
+
+ <div class="sidebar-bottom">
+  <div class="owner-box">
+   <strong>✦ AN.STORX OWNER</strong>
+   <p>Fashion business dashboard</p>
+  </div>
+ </div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+ <div style="display:flex;align-items:center;gap:13px">
+  <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+  <div>
+   <div class="page-title" id="pageTitle">Dashboard Overview</div>
+   <div class="page-sub">Welcome back to your business control center.</div>
+  </div>
+ </div>
+ <div class="top-right">
+  <span class="status">● DEMO MODE</span>
+  <div class="avatar">A</div>
+ </div>
+</header>
+
+<!-- OVERVIEW -->
+
+<section class="page-section active" id="overview">
+
+ <div class="eyebrow">BUSINESS PERFORMANCE</div>
+ <div class="stats">
+
+  <div class="stat-card">
+   <div class="stat-top">TOTAL REVENUE <span class="stat-icon">₹</span></div>
+   <div class="stat-value" id="totalRevenue">₹0</div>
+   <div class="stat-note">From saved demo orders</div>
+  </div>
+
+  <div class="stat-card">
+   <div class="stat-top">TOTAL ORDERS <span class="stat-icon">▤</span></div>
+   <div class="stat-value" id="totalOrders">0</div>
+   <div class="stat-note">All recorded orders</div>
+  </div>
+
+  <div class="stat-card">
+   <div class="stat-top">CUSTOMERS <span class="stat-icon">♙</span></div>
+   <div class="stat-value" id="totalCustomers">0</div>
+   <div class="stat-note">Unique customer records</div>
+  </div>
+
+  <div class="stat-card">
+   <div class="stat-top">TOTAL EXPENSES <span class="stat-icon">↘</span></div>
+   <div class="stat-value" id="totalExpenses">₹0</div>
+   <div class="stat-note">Saved business expenses</div>
+  </div>
+
+ </div>
+
+ <div class="dashboard-grid">
+
+  <div class="panel">
+   <div class="panel-title">Sales Performance</div>
+   <div class="panel-sub">Revenue from your recorded orders</div>
+   <div class="chart-wrap">
+    <canvas id="salesChart"></canvas>
+   </div>
+   <div class="chart-legend">
+    <span><i class="legend-dot"></i> Revenue</span>
+   </div>
+  </div>
+
+  <div class="panel">
+   <div class="panel-title">Business Summary</div>
+   <div class="panel-sub">Your current demo business figures</div>
+
+   <div class="expense-summary">
+    <div class="summary-item">
+     <small>Revenue</small>
+     <strong id="summaryRevenue">₹0</strong>
+    </div>
+    <div class="summary-item">
+     <small>Expenses</small>
+     <strong id="summaryExpenses">₹0</strong>
+    </div>
+    <div class="summary-item">
+     <small>Balance</small>
+     <strong id="summaryBalance">₹0</strong>
+    </div>
+   </div>
+
+   <div class="eyebrow" style="margin-top:25px">QUICK ACTIONS</div>
+   <div class="quick-grid">
+    <button class="quick-btn" onclick="showPage('orders')">▤<br>Orders</button>
+    <button class="quick-btn" onclick="showPage('customers')">♙<br>Customers</button>
+    <button class="quick-btn" onclick="showPage('expenses')">₹<br>Expenses</button>
+   </div>
+  </div>
+
+ </div>
+
+ <div class="panel">
+  <div class="section-heading">
+   <div>
+    <div class="panel-title">Recent Orders</div>
+    <div class="panel-sub">Latest customer purchases</div>
+   </div>
+   <button class="action-btn" onclick="showPage('orders')">VIEW ALL →</button>
+  </div>
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>ORDER ID</th>
+      <th>CUSTOMER</th>
+      <th>AMOUNT</th>
+      <th>STATUS</th>
+     </tr>
+    </thead>
+    <tbody id="recentOrders"></tbody>
+   </table>
+  </div>
+ </div>
+
+</section>
+
+<!-- ORDERS -->
+
+<section class="page-section" id="orders">
+ <div class="section-heading">
+  <div>
+   <div class="eyebrow">CUSTOMER PURCHASES</div>
+   <h2>Order Management</h2>
+  </div>
+  <button class="primary-btn" onclick="exportOrders()">↓ EXPORT CSV</button>
+ </div>
+
+ <div class="panel">
+  <div class="panel-title">All Orders</div>
+  <div class="panel-sub">Update order status or manage recorded orders.</div>
+
+  <div class="order-filters">
+   <input id="orderSearch" placeholder="Search order or customer..." oninput="renderOrders()">
+   <select id="statusFilter" onchange="renderOrders()">
+    <option value="">All statuses</option>
+    <option>Received</option>
+    <option>Processing</option>
+    <option>Shipped</option>
+    <option>Delivered</option>
+    <option>Cancelled</option>
+   </select>
+  </div>
+
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>ORDER</th>
+      <th>CUSTOMER</th>
+      <th>ITEMS</th>
+      <th>TOTAL</th>
+      <th>STATUS</th>
+      <th>ACTIONS</th>
+     </tr>
+    </thead>
+    <tbody id="ordersTable"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<!-- CUSTOMERS -->
+
+<section class="page-section" id="customers">
+ <div class="section-heading">
+  <div>
+   <div class="eyebrow">YOUR CLIENTELE</div>
+   <h2>Customer Overview</h2>
+  </div>
+ </div>
+
+ <div class="panel">
+  <div class="panel-title">Customer Directory</div>
+  <div class="panel-sub">Customers appearing in your demo orders.</div>
+  <div class="order-filters">
+   <input id="customerSearch" placeholder="Search customer..." oninput="renderCustomers()">
+  </div>
+  <div id="customerList"></div>
+ </div>
+</section>
+
+<!-- EXPENSES -->
+
+<section class="page-section" id="expenses">
+ <div class="section-heading">
+  <div>
+   <div class="eyebrow">BUSINESS FINANCES</div>
+   <h2>Expense Manager</h2>
+  </div>
+ </div>
+
+ <div class="panel">
+  <div class="panel-title">Add New Expense</div>
+  <div class="panel-sub">Record your business expenses.</div>
+
+  <div class="form-grid">
+   <input id="expenseName" placeholder="Expense name">
+   <input id="expenseAmount" type="number" min="0" placeholder="Amount ₹">
+   <input id="expenseDate" type="date">
+   <button class="primary-btn" onclick="addExpense()">+ ADD EXPENSE</button>
+  </div>
+ </div>
+
+ <div class="panel" style="margin-top:18px">
+  <div class="panel-title">Expense Records</div>
+  <div class="expense-summary">
+   <div class="summary-item">
+    <small>Total Expenses</small>
+    <strong id="expenseTotal">₹0</strong>
+   </div>
+   <div class="summary-item">
+    <small>Expense Entries</small>
+    <strong id="expenseCount">0</strong>
+   </div>
+  </div>
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>EXPENSE</th>
+      <th>DATE</th>
+      <th>AMOUNT</th>
+      <th>ACTION</th>
+     </tr>
+    </thead>
+    <tbody id="expensesTable"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<!-- ANALYTICS -->
+
+<section class="page-section" id="analytics">
+ <div class="section-heading">
+  <div>
+   <div class="eyebrow">PERFORMANCE INSIGHTS</div>
+   <h2>Business Analytics</h2>
+  </div>
+ </div>
+
+ <div class="stats">
+  <div class="stat-card">
+   <div class="stat-top">REVENUE</div>
+   <div class="stat-value" id="analyticsRevenue">₹0</div>
+   <div class="stat-note">Recorded order totals</div>
+  </div>
+  <div class="stat-card">
+   <div class="stat-top">EXPENSES</div>
+   <div class="stat-value" id="analyticsExpenses">₹0</div>
+   <div class="stat-note">Recorded expenses</div>
+  </div>
+  <div class="stat-card">
+   <div class="stat-top">BALANCE</div>
+   <div class="stat-value" id="analyticsBalance">₹0</div>
+   <div class="stat-note">Revenue minus expenses</div>
+  </div>
+  <div class="stat-card">
+   <div class="stat-top">AVG. ORDER</div>
+   <div class="stat-value" id="averageOrder">₹0</div>
+   <div class="stat-note">Average recorded order value</div>
+  </div>
+ </div>
+
+ <div class="panel">
+  <div class="panel-title">Revenue Chart</div>
+  <div class="panel-sub">Overview of your order revenue</div>
+  <div class="chart-wrap">
+   <canvas id="analyticsChart"></canvas>
+  </div>
+ </div>
+</section>
+
+</main>
+</div>
+
+<script>
+
+/* DATA STORAGE */
+
+const ORDER_KEY="anStorxDemoOrders";
+const EXPENSE_KEY="anStorxDemoExpenses";
+
+function getOrders(){
+ try{
+  const data=JSON.parse(localStorage.getItem(ORDER_KEY)||"[]");
+  return Array.isArray(data)?data:[];
+ }catch(e){return []}
+}
+
+function saveOrders(data){
+ localStorage.setItem(ORDER_KEY,JSON.stringify(data));
+}
+
+function getExpenses(){
+ try{
+  const data=JSON.parse(localStorage.getItem(EXPENSE_KEY)||"[]");
+  return Array.isArray(data)?data:[];
+ }catch(e){return []}
+}
+
+function saveExpenses(data){
+ localStorage.setItem(EXPENSE_KEY,JSON.stringify(data));
+}
+
+function money(value){
+ return "₹"+Number(value||0).toLocaleString("en-IN");
+}
+
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ })[char]);
+}
+
+function orderCustomer(order){
+ return order.customer?.name||order.customerName||"Customer";
+}
+
+function orderTotal(order){
+ return Number(order.total)||0;
+}
+
+function orderItems(order){
+ return Array.isArray(order.items)?order.items:[];
+}
+
+function expenseTotal(){
+ return getExpenses().reduce((sum,e)=>sum+Number(e.amount||0),0);
+}
+
+/* NAVIGATION */
+
+function showPage(id,button){
+ document.querySelectorAll(".page-section").forEach(section=>{
+  section.classList.remove("active");
+ });
+ document.getElementById(id).classList.add("active");
+
+ document.querySelectorAll(".nav-btn").forEach(btn=>{
+  btn.classList.remove("active");
+ });
+ if(button)button.classList.add("active");
+ else{
+  const nav=document.querySelector(`.nav-btn[onclick*="'${id}'"]`);
+  if(nav)nav.classList.add("active");
+ }
+
+ const titles={
+  overview:"Dashboard Overview",
+  orders:"Order Management",
+  customers:"Customer Overview",
+  expenses:"Expense Manager",
+  analytics:"Business Analytics"
+ };
+ document.getElementById("pageTitle").textContent=titles[id]||"Dashboard";
+
+ if(window.innerWidth<=760)toggleMenu(true);
+
+ refreshDashboard();
+}
+
+function toggleMenu(forceClose=false){
+ const sidebar=document.getElementById("sidebar");
+ const overlay=document.getElementById("overlay");
+
+ if(forceClose){
+  sidebar.classList.remove("open");
+  overlay.classList.remove("show");
+  return;
+ }
+
+ sidebar.classList.toggle("open");
+ overlay.classList.toggle("show");
+}
+
+/* DASHBOARD */
+
+function refreshDashboard(){
+ const orders=getOrders();
+ const expenses=expenseTotal();
+ const revenue=orders.reduce((sum,o)=>sum+orderTotal(o),0);
+
+ const customers=new Set(
+  orders.map(o=>orderCustomer(o).toLowerCase())
+ );
+
+ const balance=revenue-expenses;
+ const avg=orders.length?revenue/orders.length:0;
+
+ document.getElementById("totalRevenue").textContent=money(revenue);
+ document.getElementById("totalOrders").textContent=orders.length;
+ document.getElementById("totalCustomers").textContent=customers.size;
+ document.getElementById("totalExpenses").textContent=money(expenses);
+
+ document.getElementById("summaryRevenue").textContent=money(revenue);
+ document.getElementById("summaryExpenses").textContent=money(expenses);
+ document.getElementById("summaryBalance").textContent=money(balance);
+
+ document.getElementById("analyticsRevenue").textContent=money(revenue);
+ document.getElementById("analyticsExpenses")
+ 

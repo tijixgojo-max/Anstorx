@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#073B3A">
+<title>Our Collection | AN.STORX</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/css/products.css">
+</head>
+<body>
+
+<nav>
+ <a href="index.html" class="logo">AN.STORX</a>
+ <div class="navlinks">
+  <a href="index.html">HOME</a>
+  <a href="products.html">COLLECTION</a>
+  <a href="customer-login.html">ACCOUNT</a>
+  <a href="index.html">BACK</a>
+ </div>
+</nav>
+
+<header class="hero">
+ <div class="eyebrow">THE SIGNATURE EDIT</div>
+ <h1>OUR COLLECTION</h1>
+ <p>Discover your style. Explore every detail.</p>
+</header>
+
+<section class="toolbar">
+ <div class="search">
+  <input id="search" placeholder="Search your style..." oninput="renderProducts()">
+ </div>
+ <select id="category" onchange="renderProducts()">
+  <option value="All">All Collections</option>
+  <option value="Clothing">Clothing</option>
+  <option value="Footwear">Footwear</option>
+ </select>
+ <select id="sort" onchange="renderProducts()">
+  <option value="default">Sort By</option>
+  <option value="low">Price: Low to High</option>
+  <option value="high">Price: High to Low</option>
+ </select>
+</section>
+
+<main class="grid" id="productGrid"></main>
+
+<footer>
+ <strong>AN.STORX</strong>
+ <p style="margin-top:10px;font-size:12px">TIMELESS STYLE. MODERN IDENTITY.</p>
+ <p style="margin-top:8px;font-size:11px;color:#c7c4b9">© 2026 AN.STORX</p>
+</footer>
+
+<div class="modal" id="detailModal" onclick="outsideClose(event,'detailModal')">
+ <div class="detail-box">
+  <button class="close" onclick="closeModal('detailModal')">×</button>
+  <div class="gold-label">AN.STORX PRODUCT DETAILS</div>
+  <div class="detail-layout">
+   <div>
+    <img id="mainPhoto" class="main-photo" alt="Product view">
+    <div class="thumbs" id="thumbs"></div>
+   </div>
+   <div class="detail-info">
+    <div class="gold-label">CURATED COLLECTION</div>
+    <h2 id="detailName"></h2>
+    <p>Photo ko swipe karke alag angles dekhein.</p>
+    <div class="sizes" id="sizes"></div>
+    <div class="detail-price" id="detailPrice"></div>
+    <button class="primary" id="detailCart">ADD TO CART</button>
+    <button class="primary" id="detail3D" style="background:var(--plum)">360° VIEW</button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<script src="assets/js/products.js"></script>
+</body>
+</html>

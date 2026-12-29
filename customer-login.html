@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#073B3A">
+<title>Customer Login | AN.STORX</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/css/customer-login.css">
+</head>
+
+<body>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<div class="login-box">
+
+ <div class="logo">AN<span>.</span>STORX</div>
+ <div class="tagline">STYLE BEYOND ORDINARY</div>
+
+ <h1>Welcome Back</h1>
+ <p class="subtitle">Enter your details and explore our collection.</p>
+
+ <div id="detailsSection">
+
+  <label>FULL NAME</label>
+  <input type="text" id="name" placeholder="Enter your full name">
+
+  <label>STATE</label>
+  <select id="state">
+   <option value="">Select your state</option>
+   <option>Andhra Pradesh</option>
+   <option>Delhi</option>
+   <option>Gujarat</option>
+   <option>Haryana</option>
+   <option>Himachal Pradesh</option>
+   <option>Karnataka</option>
+   <option>Kerala</option>
+   <option>Madhya Pradesh</option>
+   <option>Maharashtra</option>
+   <option>Punjab</option>
+   <option>Rajasthan</option>
+   <option>Uttar Pradesh</option>
+   <option>Uttarakhand</option>
+   <option>West Bengal</option>
+   <option>Other</option>
+  </select>
+
+  <label>CITY</label>
+  <input type="text" id="city" placeholder="Enter your city">
+
+  <label>MOBILE NUMBER</label>
+  <input type="tel" id="phone" maxlength="10" inputmode="numeric" placeholder="10-digit mobile number">
+
+  <button onclick="sendOTP()">SEND OTP</button>
+
+ </div>
+
+ <div class="otp-section" id="otpSection">
+
+  <label>ENTER OTP</label>
+  <input type="text" id="otp" maxlength="6" inputmode="numeric" placeholder="Enter 6-digit OTP">
+
+  <button onclick="verifyOTP()">VERIFY & CONTINUE</button>
+
+ </div>
+
+ <div class="message" id="message"></div>
+
+ <div class="demo-note">
+  Secure demo login experience.<br>
+  Demo OTP: <strong>123456</strong>
+ </div>
+
+ <div class="footer">AN.STORX © 2026</div>
+
+</div>
+
+<script src="assets/js/customer-login.js"></script>
+
+</body>
+</html>
